@@ -52,11 +52,11 @@ From a terminal instead (needs JDK 17+ and the Android SDK installed by Studio):
 gradlew.bat assembleDebug
 ```
 
-### Option B: let GitHub build it (no Android Studio)
+### Option B: let GitHub build it (no PC needed, works from the phone)
 
 1. Create a new repo on GitHub and push this folder to it.
 2. Open the repo's **Actions** tab. The **Build APK** workflow runs on every push.
-3. Open the latest green run and download **KindleTurner-apk** (a zip with `app-debug.apk`).
+3. When the run turns green, open the repo's **Releases > latest** and tap **KindleTurner.apk**.
 
 ---
 

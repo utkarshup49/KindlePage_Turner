@@ -1,10 +1,15 @@
 # Builds the APK on GitHub's servers, so you don't need Android Studio.
-# Push the repo, open the "Actions" tab, pick the latest run, download "KindleTurner-apk".
+# After each push the APK appears under the repo's "Releases" (tag: latest),
+# as a plain download link you can open on your phone.
 name: Build APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write   # needed to publish the Release
 
 jobs:
   build:
@@ -21,8 +26,18 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk KindleTurner.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: KindleTurner-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: KindleTurner.apk
+
+      - name: Publish as the "latest" Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest KindleTurner.apk \
+            --title "Kindle Turner (latest build)" \
+            --notes "Built from ${GITHUB_SHA::7}. Tap KindleTurner.apk to download and install."
