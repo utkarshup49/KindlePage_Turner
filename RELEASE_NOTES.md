@@ -1,3 +1,5 @@
+## [⬇️ Download KindleTurner.apk]({{REPO_URL}}/releases/latest/download/KindleTurner.apk)
+
 Turn pages in **KOReader** on a jailbroken Kindle using your phone's **volume keys** (works with the screen off).
 
 **Volume Down = next page · Volume Up = previous page** (you can swap them in the app)
@@ -6,7 +8,7 @@ Turn pages in **KOReader** on a jailbroken Kindle using your phone's **volume ke
 
 ## 1. Download and install the app
 
-1. Tap **KindleTurner.apk** under **Assets** at the bottom of this page.
+1. Tap **Download KindleTurner.apk** at the top of this page.
 2. Open it from **Files → Downloads** and tap **Install**.
 3. If asked, allow **Install unknown apps** for your browser or Files app.
 4. If Play Protect warns, tap **More details → Install anyway**.
