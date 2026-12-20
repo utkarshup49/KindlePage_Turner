@@ -33,11 +33,22 @@ jobs:
           name: KindleTurner-apk
           path: KindleTurner.apk
 
+      # Release page text comes from RELEASE_NOTES.md; links point to this repo,
+      # and the APK's SHA-256 is added at the end so people can check the file.
+      - name: Prepare release notes
+        run: |
+          sed "s|{{REPO_URL}}|${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}|g" RELEASE_NOTES.md > notes.md
+          {
+            echo ""
+            echo "---"
+            echo "SHA-256 of KindleTurner.apk: \`$(sha256sum KindleTurner.apk | cut -d' ' -f1)\`"
+          } >> notes.md
+
       - name: Publish as the "latest" Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
           gh release create latest KindleTurner.apk \
-            --title "Kindle Turner (latest build)" \
-            --notes "Built from ${GITHUB_SHA::7}. Tap KindleTurner.apk to download and install."
+            --title "Kindle Turner" \
+            --notes-file notes.md
