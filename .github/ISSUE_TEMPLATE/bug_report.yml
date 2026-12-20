@@ -1,0 +1,40 @@
+name: Report a problem
+description: Something isn't working
+title: "Problem: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      placeholder: What you did, what you expected, and what happened instead
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model and Android version
+      placeholder: e.g. Pixel 7, Android 15
+    validations:
+      required: true
+  - type: input
+    id: kindle
+    attributes:
+      label: Kindle model and KOReader version
+      placeholder: e.g. Paperwhite 5, KOReader 2025.10
+    validations:
+      required: false
+  - type: input
+    id: method
+    attributes:
+      label: Method shown in the app while reading
+      placeholder: Remote volume / Compatibility (silent audio)
+    validations:
+      required: false
+  - type: input
+    id: message
+    attributes:
+      label: Last message shown in the app or notification
+      placeholder: e.g. "No answer - Kindle asleep or its Wi-Fi off?"
+    validations:
+      required: false

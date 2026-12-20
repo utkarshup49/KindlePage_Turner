@@ -1,0 +1,19 @@
+name: Suggest a feature
+description: An idea to make Kindle Turner better
+title: "Feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like the app to do?
+      placeholder: e.g. long-press Volume Down to jump 5 pages
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help you?
+      placeholder: How you read, what's annoying right now, etc.
+    validations:
+      required: false
